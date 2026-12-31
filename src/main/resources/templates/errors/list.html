@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('오류코드', ~{::section})}">
 <body>
-<section>
+<section class="catalog">
   <div class="heading"><h1>오류코드</h1><a class="button primary" sec:authorize="hasRole('ADMIN')" th:href="@{/errors/new}">오류코드 추가</a></div>
   <form th:action="@{/errors}" method="get" class="search" role="search"><label for="q">코드나 이름</label><input id="q" name="q" type="search" th:value="${q}"><button type="submit">검색</button></form>
   <p class="empty" th:if="${errorCodes.empty}">조건에 맞는 오류코드가 없습니다.</p>
   <div class="table" th:unless="${errorCodes.empty}"><table>
     <thead><tr><th scope="col">코드</th><th scope="col">이름</th><th scope="col">구분</th><th scope="col">단계</th><th scope="col">원인</th><th scope="col"><span class="sr">작업</span></th></tr></thead>
     <tbody><tr th:each="e : ${errorCodes}">
-      <td class="code nowrap" th:text="${e.code}"></td><td th:text="${e.title}"></td><td class="nowrap" th:text="${e.layer.label}"></td><td class="nowrap" th:text="${e.flowStep}"></td><td th:text="${e.cause}"></td>
-      <td class="nowrap row-actions">
+      <td data-label="코드" class="code nowrap" th:text="${e.code}"></td><td data-label="이름" th:text="${e.title}"></td><td data-label="구분" class="nowrap" th:text="${e.layer.label}"></td><td data-label="단계" class="nowrap" th:text="${e.flowStep}"></td><td data-label="원인" th:text="${e.cause}"></td>
+      <td data-label="작업" class="nowrap row-actions">
         <a th:href="@{/(code=${e.code})}" th:aria-label="${e.code} + ' 진단'">진단</a>
         <th:block sec:authorize="hasRole('ADMIN')"><a th:href="@{/errors/{id}/edit(id=${e.id})}" th:aria-label="${e.code} + ' 수정'">수정</a>
         <form th:action="@{/errors/{id}/delete(id=${e.id})}" method="post" th:data-confirm="${e.code} + '을(를) 삭제할까요? 되돌릴 수 없습니다.'"><button type="submit" class="link danger" th:aria-label="${e.code} + ' 삭제'">삭제</button></form></th:block>

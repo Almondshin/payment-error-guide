@@ -4,9 +4,14 @@
 
 An internal tool for a payment support team. Paste an error log, and it explains the likely cause, what to do next and what to tell the customer.
 
-PayLane, its error codes and the sample cases are made up for this project. The interface is in Korean.
+PayLane, its error codes and the sample cases are made up for this project.
 
-<!-- screenshots -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png">
+  <img src="docs/images/report.png" alt="Report for PAY-2001 with next steps on the left and a customer reply to copy on the right">
+</picture>
+
+*Report written from the catalog, without AI. The interface is in Korean.*
 
 ## What it does
 
@@ -51,6 +56,8 @@ Try this log:
 2026-12-14 10:21:07 ERROR PAY-2001 signature mismatch orderId=A-1024
 2026-12-14 10:21:07 INFO  customerName=Kim phone=010-1234-5678
 ```
+
+![Form with an error log pasted in](docs/images/diagnose.png)
 
 ## Test
 

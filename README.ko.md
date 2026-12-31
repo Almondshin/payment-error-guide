@@ -6,7 +6,12 @@
 
 PayLane과 오류코드, 해결 사례는 이 프로젝트를 위해 만든 가상의 자료입니다.
 
-<!-- screenshots -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png">
+  <img src="docs/images/report.png" alt="PAY-2001 진단 결과. 왼쪽에 조치 방법, 오른쪽에 복사할 수 있는 고객 안내 문구">
+</picture>
+
+*AI 없이 등록된 가이드로 작성한 결과입니다.*
 
 ## 하는 일
 
@@ -51,6 +56,8 @@ http://localhost:8080 을 열고 `agent`나 `admin`으로 로그인합니다. Po
 2026-12-14 10:21:07 ERROR PAY-2001 signature mismatch orderId=A-1024
 2026-12-14 10:21:07 INFO  customerName=Kim phone=010-1234-5678
 ```
+
+![오류 로그를 붙여 넣은 진단 화면](docs/images/diagnose.png)
 
 ## 테스트
 

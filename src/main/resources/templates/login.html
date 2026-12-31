@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('로그인', ~{::section})}">
 <body>
 <section class="login">
-  <h1>PayLane 오류 가이드</h1>
+  <h1 class="brand"><strong>PayLane</strong> <span>오류 가이드</span></h1>
   <p class="alert error" role="alert" th:if="${param.error}">아이디나 비밀번호가 맞지 않습니다.</p>
   <p class="alert success" role="status" th:if="${param.logout}">로그아웃했습니다.</p>
   <form th:action="@{/login}" method="post" class="stack">
