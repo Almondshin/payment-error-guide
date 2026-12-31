@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="page(title, content)">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · PayLane 오류 가이드'">PayLane 오류 가이드</title>
+  <link rel="stylesheet" th:href="@{/app.css}">
+  <script th:src="@{/app.js}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar" sec:authorize="isAuthenticated()">
+  <a class="brand" th:href="@{/}">PayLane 오류 가이드</a>
+  <nav aria-label="주 메뉴" th:with="path=${title}">
+    <a th:href="@{/}" th:attrappend="aria-current=${path == '오류 진단'} ? 'page'">오류 진단</a>
+    <a th:href="@{/diagnoses}" th:attrappend="aria-current=${path == '진단 기록'} ? 'page'">진단 기록</a>
+    <a th:href="@{/errors}" th:attrappend="aria-current=${path == '오류코드'} ? 'page'">오류코드</a>
+    <a th:href="@{/cases}" th:attrappend="aria-current=${path == '해결 사례'} ? 'page'">해결 사례</a>
+  </nav>
+  <form th:action="@{/logout}" method="post" class="account">
+    <span sec:authentication="name">agent</span>
+    <button type="submit" class="link">로그아웃</button>
+  </form>
+</header>
+<main id="main">
+  <p class="alert success" role="status" th:if="${success}" th:text="${success}"></p>
+  <p class="alert error" role="alert" th:if="${error}" th:text="${error}"></p>
+  <th:block th:replace="${content}"/>
+</main>
+</body>
+</html>

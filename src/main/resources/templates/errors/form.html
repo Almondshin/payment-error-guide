@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('오류코드 편집', ~{::section})}">
+<body>
+<section>
+  <h1 th:text="${id} ? '오류코드 수정' : '오류코드 추가'"></h1>
+  <form th:action="${id} ? @{/errors/{id}(id=${id})} : @{/errors}" th:object="${form}" method="post" class="stack" novalidate>
+    <div class="field"><label for="code">코드</label><input th:field="*{code}" th:readonly="${id != null}" placeholder="PAY-1234"><p class="field-error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></p></div>
+    <div class="field"><label for="title">이름</label><input th:field="*{title}" maxlength="120"><p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p></div>
+    <div class="field"><label for="layer">구분</label><select th:field="*{layer}"><option value="">선택</option><option th:each="l : ${layers}" th:value="${l}" th:text="${l.label}"></option></select><p class="field-error" th:if="${#fields.hasErrors('layer')}" th:errors="*{layer}"></p></div>
+    <div class="field"><label for="flowStep">발생 단계</label><input th:field="*{flowStep}" maxlength="60"><p class="field-error" th:if="${#fields.hasErrors('flowStep')}" th:errors="*{flowStep}"></p></div>
+    <div class="field"><label for="cause">원인</label><textarea th:field="*{cause}" rows="4" maxlength="2000"></textarea><p class="field-error" th:if="${#fields.hasErrors('cause')}" th:errors="*{cause}"></p></div>
+    <div class="field"><label for="action">조치 방법</label><textarea th:field="*{action}" rows="4" maxlength="2000"></textarea><p class="field-error" th:if="${#fields.hasErrors('action')}" th:errors="*{action}"></p></div>
+    <div class="field"><label for="customerMessage">고객 안내 문구</label><textarea th:field="*{customerMessage}" rows="2" maxlength="300"></textarea><p class="field-error" th:if="${#fields.hasErrors('customerMessage')}" th:errors="*{customerMessage}"></p></div>
+    <p class="actions"><button type="submit" class="primary">저장</button> <a class="button" th:href="@{/errors}">취소</a></p>
+  </form>
+</section>
+</body>
+</html>

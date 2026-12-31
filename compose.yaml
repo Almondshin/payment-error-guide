@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=errorguide'
+      - 'POSTGRES_PASSWORD=local-only'
+      - 'POSTGRES_USER=errorguide'
+    ports:
+      - '5432'

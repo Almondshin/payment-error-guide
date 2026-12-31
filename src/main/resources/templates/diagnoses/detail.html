@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('진단 결과', ~{::section})}">
+<body>
+<section th:object="${diagnosis}" class="report">
+  <p class="crumb"><a th:href="@{/diagnoses}">진단 기록</a></p>
+  <header>
+    <h1><span class="code" th:text="*{errorCode}"></span> <span th:text="*{errorTitle}"></span></h1>
+    <p class="meta">
+      <span th:text="*{source.name() == 'AI'} ? 'AI 분석' : '등록된 가이드'"></span>
+      <time th:datetime="*{createdAt}" th:text="*{#temporals.format(createdAt, 'yyyy-MM-dd HH:mm', @displayZone)}"></time>
+      <span th:text="*{createdBy}"></span>
+      <span th:if="*{totalTokens}" th:text="*{totalTokens} + ' 토큰'"></span>
+    </p>
+  </header>
+  <p class="alert notice" th:if="*{notice.name() != 'NONE'}" th:text="*{notice.text}"></p>
+  <p class="summary" th:text="*{summary}"></p>
+  <div class="block"><h2>예상 원인</h2><p th:text="*{likelyCause}"></p></div>
+  <div class="block"><h2>조치 방법</h2><ol><li th:each="a : *{actions}" th:text="${a}"></li></ol></div>
+  <div class="block" th:if="*{!evidence.isEmpty()}"><h2>로그에서 찾은 근거</h2><ul class="evidence"><li th:each="e : *{evidence}"><code th:text="${e}"></code></li></ul></div>
+  <div class="block"><h2>고객 안내 문구</h2><blockquote id="customerMessage" th:text="*{customerMessage}"></blockquote><button type="button" data-copy="#customerMessage">문구 복사</button></div>
+  <details class="block" th:if="*{!maskedLog.isEmpty()}"><summary>저장된 로그 보기</summary><pre th:text="*{maskedLog}"></pre></details>
+  <p class="actions"><a class="button" th:href="@{/}">다른 오류 진단</a> <a class="button" sec:authorize="hasRole('ADMIN')" th:href="@{/cases/new(errorCode=*{errorCode})}">해결 사례로 등록</a></p>
+</section>
+</body>
+</html>

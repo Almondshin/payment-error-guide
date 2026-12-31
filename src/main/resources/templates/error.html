@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('오류', ~{::section})}">
+<body>
+<section>
+  <h1 th:text="${status == 404} ? '페이지를 찾을 수 없습니다' : (${status == 403} ? '이 작업을 할 권한이 없습니다' : '요청을 처리하지 못했습니다')"></h1>
+  <p><a th:href="@{/}">오류 진단으로 돌아가기</a></p>
+</section>
+</body>
+</html>

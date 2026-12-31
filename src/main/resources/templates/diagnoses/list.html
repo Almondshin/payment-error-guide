@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('진단 기록', ~{::section})}">
+<body>
+<section>
+  <h1>진단 기록</h1>
+  <p class="empty" th:if="${page.empty}">아직 진단한 오류가 없습니다. <a th:href="@{/}">첫 오류 진단하기</a></p>
+  <div class="table" th:unless="${page.empty}"><table>
+    <thead><tr><th scope="col">오류</th><th scope="col">요약</th><th scope="col">작성</th><th scope="col">진단한 사람</th><th scope="col">시각</th></tr></thead>
+    <tbody><tr th:each="d : ${page}">
+      <td><a th:href="@{/diagnoses/{id}(id=${d.id})}"><span class="code" th:text="${d.errorCode}"></span> <span th:text="${d.errorTitle}"></span></a></td>
+      <td th:text="${d.summary}"></td>
+      <td th:text="${d.source.name() == 'AI'} ? 'AI 분석' : '등록된 가이드'"></td>
+      <td th:text="${d.createdBy}"></td>
+      <td class="nowrap" th:text="${#temporals.format(d.createdAt, 'yyyy-MM-dd HH:mm', @displayZone)}"></td>
+    </tr></tbody>
+  </table></div>
+  <th:block th:replace="~{fragments :: pager(${page}, '/diagnoses')}"/>
+</section>
+</body>
+</html>

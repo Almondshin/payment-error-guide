@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('해결 사례', ~{::section})}">
+<body>
+<section>
+  <div class="heading"><h1>해결 사례</h1><a class="button primary" sec:authorize="hasRole('ADMIN')" th:href="@{/cases/new}">해결 사례 추가</a></div>
+  <p class="lead">담당자가 확인한 해결 방법입니다. 같은 오류를 진단할 때 최근 사례 3건을 참고합니다.</p>
+  <p class="empty" th:if="${page.empty}">아직 등록된 해결 사례가 없습니다.</p>
+  <ul class="cases" th:unless="${page.empty}"><li th:each="c : ${page}">
+    <h2><span class="code" th:text="${c.errorCode}"></span> <span th:text="${c.symptom}"></span></h2>
+    <p th:text="${c.resolution}"></p>
+    <p class="meta"><span th:text="${c.createdBy}"></span> <time th:text="${#temporals.format(c.createdAt, 'yyyy-MM-dd', @displayZone)}"></time></p>
+    <div class="row-actions" sec:authorize="hasRole('ADMIN')"><a th:href="@{/cases/{id}/edit(id=${c.id})}" th:aria-label="${c.symptom} + ' 수정'">수정</a>
+      <form th:action="@{/cases/{id}/delete(id=${c.id})}" method="post" data-confirm="이 해결 사례를 삭제할까요? 되돌릴 수 없습니다."><button type="submit" class="link danger" th:aria-label="${c.symptom} + ' 삭제'">삭제</button></form></div>
+  </li></ul>
+  <th:block th:replace="~{fragments :: pager(${page}, '/cases')}"/>
+</section>
+</body>
+</html>

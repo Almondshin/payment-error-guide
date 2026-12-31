@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: page('해결 사례 편집', ~{::section})}">
+<body>
+<section>
+  <h1 th:text="${id} ? '해결 사례 수정' : '해결 사례 추가'"></h1>
+  <form th:action="${id} ? @{/cases/{id}(id=${id})} : @{/cases}" th:object="${form}" method="post" class="stack" novalidate>
+    <div class="field"><label for="errorCode">오류코드</label><select th:field="*{errorCode}"><option value="">선택</option><option th:each="e : ${errorCodes}" th:value="${e.code}" th:text="${e.code} + ' ' + ${e.title}"></option></select><p class="field-error" th:if="${#fields.hasErrors('errorCode')}" th:errors="*{errorCode}"></p></div>
+    <div class="field"><label for="symptom">증상</label><textarea th:field="*{symptom}" rows="3" maxlength="2000"></textarea><p class="field-error" th:if="${#fields.hasErrors('symptom')}" th:errors="*{symptom}"></p></div>
+    <div class="field"><label for="resolution">해결 방법</label><textarea th:field="*{resolution}" rows="5" maxlength="2000"></textarea><p class="field-error" th:if="${#fields.hasErrors('resolution')}" th:errors="*{resolution}"></p></div>
+    <p class="help">직접 확인한 내용만 적어 주세요. 다음 진단에서 근거로 씁니다.</p>
+    <p class="actions"><button type="submit" class="primary">저장</button> <a class="button" th:href="@{/cases}">취소</a></p>
+  </form>
+</section>
+</body>
+</html>

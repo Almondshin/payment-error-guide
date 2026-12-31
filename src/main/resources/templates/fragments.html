@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="pager" aria-label="페이지" th:fragment="pager(page, path)" th:if="${page.totalPages > 1}">
+  <a th:if="${page.hasPrevious()}" th:href="@{${path}(page=${page.number - 1})}">이전</a>
+  <span th:text="${page.number + 1} + ' / ' + ${page.totalPages}"></span>
+  <a th:if="${page.hasNext()}" th:href="@{${path}(page=${page.number + 1})}">다음</a>
+</nav>
+</body>
+</html>
